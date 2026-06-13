@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Team Availability Tracker</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static',filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="dashboard">
+
+<h1>👥 Team Availability Tracker</h1>
+
+<div class="stats">
+
+<div class="stat-card available-card">
+🟢 Available:
+<span id="availableCount">
+{{ members|selectattr('available')|list|length }}
+</span>
+</div>
+
+<div class="stat-card busy-card">
+🔴 Busy:
+<span id="busyCount">
+{{ members|rejectattr('available')|list|length }}
+</span>
+</div>
+
+</div>
+
+<input
+type="text"
+id="searchBox"
+placeholder="🔍 Search Team Member..."
+onkeyup="searchMember()">
+
+<div class="team-list">
+
+{% for member in members %}
+
+<div class="member-card">
+
+<div>
+
+<h2>{{ member.name }}</h2>
+
+<p>{{ member.role }}</p>
+
+</div>
+
+<div>
+
+<span
+id="badge-{{member.id}}"
+class="
+status-badge
+{% if member.available %}
+available
+{% else %}
+busy
+{% endif %}
+">
+
+{% if member.available %}
+Available
+{% else %}
+Busy
+{% endif %}
+
+</span>
+
+<label class="switch">
+
+<input
+type="checkbox"
+{% if member.available %}checked{% endif %}
+onclick="toggleStatus({{member.id}})">
+
+<span class="slider"></span>
+
+</label>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+<script src="{{ url_for('static',filename='script.js') }}"></script>
+
+</body>
+</html>
